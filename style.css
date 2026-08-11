@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap');
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: 'Outfit', -apple-system, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-image: url("https://images.pexels.com/photos/36071364/pexels-photo-36071364.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+.hint {
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    user-select: none;
+}
+
+.gallery {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 1050px;
+    max-width: 95vw;
+    height: 520px;
+    perspective: 1200px;
+    perspective-origin: 50% 50%;
+}
+
+.frame {
+    position: absolute;
+    width: 460px;
+    max-width: 85vw;
+    padding: 18px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+    transition: transform 0.65s cubic-bezier(0.34, 1.45, 0.64, 1), 
+                opacity 0.6s ease, 
+                filter 0.6s ease,
+                box-shadow 0.6s ease,
+                z-index 0.6s ease;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transform-style: preserve-3d;
+}
+
+img {
+    width: 100%;
+    display: block;
+    border-radius: 15px;
+    margin: 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
+
+/* =========================================================
+   1. Initial State: Two Pictures Side-by-Side
+   ========================================================= */
+.gallery:not(.stacked-mode) #frame1 {
+    transform: translate3d(-240px, 0, 0) rotateZ(-3deg);
+    z-index: 5;
+}
+
+.gallery:not(.stacked-mode) #frame2 {
+    transform: translate3d(240px, 0, 0) rotateZ(3deg);
+    z-index: 5;
+}
+
+.gallery:not(.stacked-mode) #frame1:hover {
+    transform: translate3d(-240px, -10px, 20px) rotateZ(-1deg) scale(1.03);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    z-index: 6;
+}
+
+.gallery:not(.stacked-mode) #frame2:hover {
+    transform: translate3d(240px, -10px, 20px) rotateZ(1deg) scale(1.03);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    z-index: 6;
+}
+
+#fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* =========================================================
+   2. Stacked State: Selected Picture Front & Center + Dance & Spin
+   ========================================================= */
+.frame.selected {
+    z-index: 10 !important;
+    transform: translate3d(0, 0, 80px) rotateY(0deg) rotateZ(0deg) scale(1.06) !important;
+    opacity: 1 !important;
+    filter: brightness(1) !important;
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.5) !important;
+}
+
+.frame.selected:hover {
+    transform: translate3d(0, -6px, 90px) rotateZ(1deg) scale(1.08) !important;
+}
+
+/* Dance & Spin Keyframe Animation */
+.frame.dancing {
+    animation: danceAndSpin 1.35s cubic-bezier(0.34, 1.45, 0.64, 1) forwards !important;
+}
+
+@keyframes danceAndSpin {
+    0% {
+        transform: translate3d(0, 0, 80px) rotateY(0deg) rotateZ(0deg) scale(1);
+    }
+    25% {
+        transform: translate3d(0, -35px, 130px) rotateY(180deg) rotateZ(-14deg) scale(1.16);
+        box-shadow: 0 35px 65px rgba(0, 0, 0, 0.6);
+    }
+    50% {
+        transform: translate3d(0, -15px, 150px) rotateY(360deg) rotateZ(12deg) scale(1.14);
+    }
+    75% {
+        transform: translate3d(0, -5px, 95px) rotateY(360deg) rotateZ(-4deg) scale(1.08);
+    }
+    100% {
+        transform: translate3d(0, 0, 80px) rotateY(360deg) rotateZ(0deg) scale(1.06);
+    }
+}
+
+/* =========================================================
+   3. Stacked State: Other Picture Rotates Behind 3D
+   ========================================================= */
+.frame.behind {
+    z-index: 1 !important;
+    opacity: 0.6;
+    filter: brightness(0.72);
+}
+
+#frame1.behind {
+    transform: translate3d(-50px, 20px, -120px) rotateY(30deg) rotateZ(-15deg) scale(0.88);
+}
+
+#frame2.behind {
+    transform: translate3d(50px, 20px, -120px) rotateY(-30deg) rotateZ(15deg) scale(0.88);
+}
+
+/* Hovering over the peeking rotated frame behind */
+.frame.behind:hover {
+    opacity: 0.88;
+    filter: brightness(0.92);
+}
+
+#frame1.behind:hover {
+    transform: translate3d(-85px, 15px, -60px) rotateY(20deg) rotateZ(-18deg) scale(0.92);
+}
+
+#frame2.behind:hover {
+    transform: translate3d(85px, 15px, -60px) rotateY(-20deg) rotateZ(18deg) scale(0.92);
+}
+
+.frame:focus {
+    outline: 4px solid #ffffff;
+    outline-offset: 8px;
+}
+
+/* Responsive adjustments for mobile screens */
+@media (max-width: 900px) {
+    .gallery {
+        height: 600px;
+    }
+    
+    .frame {
+        width: 360px;
+    }
+
+    .gallery:not(.stacked-mode) #frame1 {
+        transform: translate3d(0, -110px, 0) rotateZ(-3deg);
+    }
+
+    .gallery:not(.stacked-mode) #frame2 {
+        transform: translate3d(0, 110px, 0) rotateZ(3deg);
+    }
+
+    .gallery:not(.stacked-mode) #frame1:hover {
+        transform: translate3d(0, -120px, 20px) rotateZ(0deg) scale(1.03);
+    }
+
+    .gallery:not(.stacked-mode) #frame2:hover {
+        transform: translate3d(0, 100px, 20px) rotateZ(0deg) scale(1.03);
+    }
+
+    #frame1.behind {
+        transform: translate3d(-30px, 30px, -100px) rotateY(20deg) rotateZ(-12deg) scale(0.85);
+    }
+
+    #frame2.behind {
+        transform: translate3d(30px, 30px, -100px) rotateY(-20deg) rotateZ(12deg) scale(0.85);
+    }
+}
